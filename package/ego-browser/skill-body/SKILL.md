@@ -159,7 +159,9 @@ await source.goto("https://example.com/releases");
 
 Do not inspect or select profiles unless the user explicitly requests a
 particular Ego Lite profile. A `profileId` applies only when creating a space;
-use `help("profiles")` for the exact workflow.
+use `help("profiles")` for the exact workflow. Never use a work profile, even
+when the user's active window is in it; if a guarded install refuses a profile
+with `EGO_PROFILE_LOCKED`, stop and ask the user instead of retrying.
 
 Supported TaskSpace API:
 
