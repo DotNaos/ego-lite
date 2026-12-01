@@ -24,6 +24,16 @@ line is missing, the output was truncated: save it to a file and read the file
 in parts, for example `ego-browser skill > "$TMPDIR/ego-browser-skill.md"`, or
 `ego-browser skill > "$env:TEMP\ego-browser-skill.md"` in PowerShell.
 
+## Work profile is locked for agents
+
+Never use Oli's work profile in ego lite, not even when it is the active window.
+Agents only ever work in the private or agent profile. On Oli's machines
+`ego-browser` is a guarded wrapper (`tools/agent-profile-lock`): new task spaces
+go to the allowed default profile, and a work profile, a work-profile space,
+profile import and profile management fail with `EGO_PROFILE_LOCKED` or
+`[ego-agent-guard]`. Do not retry with another profile id, `--sdk-path` or the
+unwrapped binary under `~/.local/share/ego/`; stop and ask Oli.
+
 ## References
 
 - [Install or upgrade ego lite](references/install.md) — read when
