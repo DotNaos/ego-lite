@@ -1,0 +1,9 @@
+{
+  "comment": "Profiles agents may use in ego lite. id AND name must match. Everything else (the work profile) is refused. Check ids with: ego-browser nodejs -e 'console.log(await profiles())' or install.sh --status.",
+  "default": "Profile 1",
+  "allowed": [
+    { "id": "Profile 1", "name": "Oliver (Personal)" },
+    { "id": "Profile 2", "name": "Nero" }
+  ],
+  "blockedNamePattern": "work|arbeit|business|company|corporate|firma|employer|office"
+}
